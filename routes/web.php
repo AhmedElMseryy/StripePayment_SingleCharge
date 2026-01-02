@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Cart;
 use App\Models\Course;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +17,14 @@ Route::get('/', function () {
 Route::controller(CourseController::class)->group(function () {
     Route::get('/courses/{course:slug}', 'show')->name('courses.show');
 });
+
+#----------------------------------------------------------CART MANAGEMENT
+Route::controller(CartController::class)->group(function () {
+    Route::get('/cart', 'index')->name('cart.index');
+    Route::get('/addtocart/{course:slug}', 'addToCart')->name('addtocart');
+    Route::get('/removefromcart/{course:slug}', 'removeFromCart')->name('removefromcart');
+});
+
 #----------------------------------------------------------DASHBOARD
 Route::get('/dashboard', function () {
     return view('dashboard');
