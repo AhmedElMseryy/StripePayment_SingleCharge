@@ -35,6 +35,23 @@ class CheckoutController extends Controller
 
         return Auth::user()->checkout($prices, $sessionOptions);
     }
+    #-------------------------------------------------------------ENABLE COUPONS
+    public function enableCoupons()
+    {
+        $cart = Cart::session()->first();
+        $prices = $cart->courses->pluck('stripe_price_id')->toArray();
+
+        $sessionOptions = [
+            'success_url' => route('home', ['message' => 'Payment successful!']),
+            'cancel_url' => route('home', ['message' => 'Payment Cancelled!']),
+
+            // 'allow_promotion_codes' => true,
+        ];
+
+        return Auth::user()
+            ->allowPromotionCodes()
+            ->checkout($prices, $sessionOptions);
+    }
 
     #-------------------------------------------------------------SUCCESS
     public function success(Request $request)

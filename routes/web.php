@@ -29,6 +29,7 @@ Route::controller(CartController::class)->group(function () {
 #----------------------------------------------------------CHECKOUT
 Route::controller(CheckoutController::class)->middleware('auth')->group(function () {
     Route::get('/checkout', 'checkout')->name('checkout');
+    Route::get('/checkout/enableCoupons', 'enableCoupons')->name('checkout.enableCoupons');
     Route::get('/checkout/success', 'success')->name('checkout.success');
     Route::get('/checkout/cancel', 'cancel')->name('checkout.cancel');
 });
