@@ -17,11 +17,13 @@ class Cart extends Model
         return $this->where('session_id', session()->getId());
     }
 
-    #--------------------------------------------------RELATIONSHIPS
+    #================================== RELATIONSHIPS ==============================
     public function courses()
     {
         return $this->belongsToMany(Course::class);
     }
+    #===============================================================================
+
 
     #--------------------------------------------------HELPER METHODS
     public function total()

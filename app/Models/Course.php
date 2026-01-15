@@ -15,6 +15,11 @@ class Course extends Model
         return $this->belongsToMany(Cart::class);
     }
 
+    public function orders()
+    {
+        return $this->belongsToMany(Order::class);
+    }
+
     #--------------------------------------------------HELPER METHODS
     public function price()
     {

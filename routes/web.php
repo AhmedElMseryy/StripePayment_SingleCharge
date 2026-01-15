@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Cart;
@@ -23,6 +24,13 @@ Route::controller(CartController::class)->group(function () {
     Route::get('/cart', 'index')->name('cart.index');
     Route::get('/addtocart/{course:slug}', 'addToCart')->name('addtocart');
     Route::get('/removefromcart/{course:slug}', 'removeFromCart')->name('removefromcart');
+});
+
+#----------------------------------------------------------CHECKOUT
+Route::controller(CheckoutController::class)->middleware('auth')->group(function () {
+    Route::get('/checkout', 'checkout')->name('checkout');
+    Route::get('/checkout/success', 'success')->name('checkout.success');
+    Route::get('/checkout/cancel', 'cancel')->name('checkout.cancel');
 });
 
 #----------------------------------------------------------DASHBOARD
