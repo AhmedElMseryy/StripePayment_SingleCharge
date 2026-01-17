@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->string('description');
             $table->integer('price');
-            $table->string('stripe_price_id')->unique();
+            $table->string('stripe_price_id')->unique()->nullable();
             $table->timestamps();
         });
     }

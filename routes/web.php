@@ -30,9 +30,12 @@ Route::controller(CartController::class)->group(function () {
 Route::controller(CheckoutController::class)->middleware('auth')->group(function () {
     Route::get('/checkout', 'checkout')->name('checkout');
     Route::get('/checkout/enableCoupons', 'enableCoupons')->name('checkout.enableCoupons');
+    Route::get('/checkout/nonStripeProducts', 'nonStripeProducts')->name('checkout.nonStripeProducts');
+    Route::get('/checkout/lineItems', 'lineItems')->name('checkout.lineItems');
     Route::get('/checkout/success', 'success')->name('checkout.success');
     Route::get('/checkout/cancel', 'cancel')->name('checkout.cancel');
 });
+Route::get('/checkout/guest', [CheckoutController::class, 'guest'])->name('checkout.guest');
 
 #----------------------------------------------------------DASHBOARD
 Route::get('/dashboard', function () {
