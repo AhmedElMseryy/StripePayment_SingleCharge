@@ -6,6 +6,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\PaymentIntentController;
 use App\Http\Controllers\PaymentMethodCheckoutController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SetupIntentController;
 use App\Models\Cart;
 use App\Models\Course;
 use App\Models\User;
@@ -52,6 +53,12 @@ Route::controller(PaymentMethodCheckoutController::class)->middleware('auth')->g
 Route::controller(PaymentIntentController::class)->middleware('auth')->group(function () {
     Route::get('/direct/paymentIntent', 'index')->name('direct.paymentIntent');
     Route::post('/direct/paymentIntent/post', 'post')->name('direct.paymentIntent.post');
+});
+
+#----------------------------------------------------------Direct Integration - Setup Intent
+Route::controller(SetupIntentController::class)->middleware('auth')->group(function () {
+    Route::get('/direct/setupIntent', 'index')->name('direct.setupIntent');
+    Route::post('/direct/setupIntent/post', 'post')->name('direct.setupIntent.post');
 });
 
 #----------------------------------------------------------DASHBOARD
