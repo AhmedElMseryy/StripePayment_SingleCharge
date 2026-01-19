@@ -7,6 +7,7 @@ use App\Http\Controllers\PaymentIntentController;
 use App\Http\Controllers\PaymentMethodCheckoutController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SetupIntentController;
+use App\Http\Controllers\WebhookController;
 use App\Models\Cart;
 use App\Models\Course;
 use App\Models\User;
@@ -31,6 +32,8 @@ Route::controller(CartController::class)->group(function () {
     Route::get('/removefromcart/{course:slug}', 'removeFromCart')->name('removefromcart');
 });
 
+
+
 #----------------------------------------------------------CHECKOUT
 Route::controller(CheckoutController::class)->middleware('auth')->group(function () {
     Route::get('/checkout', 'checkout')->name('checkout');
@@ -42,6 +45,9 @@ Route::controller(CheckoutController::class)->middleware('auth')->group(function
 });
 Route::get('/checkout/guest', [CheckoutController::class, 'guest'])->name('checkout.guest');
 
+
+
+
 #----------------------------------------------------------Direct Integration - Payment Method
 Route::controller(PaymentMethodCheckoutController::class)->middleware('auth')->group(function () {
     Route::get('/direct/paymentMethod', 'index')->name('direct.paymentMethod');
@@ -49,17 +55,32 @@ Route::controller(PaymentMethodCheckoutController::class)->middleware('auth')->g
     Route::get('/direct/paymentMethod/oneClick', 'oneClick')->middleware('protectOneClickCheckout')->name('direct.paymentMethod.oneClick');
 });
 
+
+
+
 #----------------------------------------------------------Direct Integration - Payment Intent
 Route::controller(PaymentIntentController::class)->middleware('auth')->group(function () {
     Route::get('/direct/paymentIntent', 'index')->name('direct.paymentIntent');
     Route::post('/direct/paymentIntent/post', 'post')->name('direct.paymentIntent.post');
 });
 
+
+
+
 #----------------------------------------------------------Direct Integration - Setup Intent
 Route::controller(SetupIntentController::class)->middleware('auth')->group(function () {
     Route::get('/direct/setupIntent', 'index')->name('direct.setupIntent');
     Route::post('/direct/setupIntent/post', 'post')->name('direct.setupIntent.post');
 });
+
+
+
+
+#----------------------------------------------------------WEBHOOKS
+Route::post('stripe/webhook', [WebhookController::class, 'handleWebhook'])->name('cashier.webhook');
+
+
+
 
 #----------------------------------------------------------DASHBOARD
 Route::get('/dashboard', function () {
