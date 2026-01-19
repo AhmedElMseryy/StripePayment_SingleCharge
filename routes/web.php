@@ -3,9 +3,13 @@
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\PaymentIntentController;
+use App\Http\Controllers\PaymentMethodCheckoutController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Cart;
 use App\Models\Course;
+use App\Models\User;
+use Illuminate\Container\Attributes\Auth;
 use Illuminate\Support\Facades\Route;
 
 #----------------------------------------------------------HOME
@@ -36,6 +40,19 @@ Route::controller(CheckoutController::class)->middleware('auth')->group(function
     Route::get('/checkout/cancel', 'cancel')->name('checkout.cancel');
 });
 Route::get('/checkout/guest', [CheckoutController::class, 'guest'])->name('checkout.guest');
+
+#----------------------------------------------------------Direct Integration - Payment Method
+Route::controller(PaymentMethodCheckoutController::class)->middleware('auth')->group(function () {
+    Route::get('/direct/paymentMethod', 'index')->name('direct.paymentMethod');
+    Route::post('/direct/paymentMethod/post', 'post')->name('direct.paymentMethod.post');
+    Route::get('/direct/paymentMethod/oneClick', 'oneClick')->middleware('protectOneClickCheckout')->name('direct.paymentMethod.oneClick');
+});
+
+#----------------------------------------------------------Direct Integration - Payment Intent
+Route::controller(PaymentIntentController::class)->middleware('auth')->group(function () {
+    Route::get('/direct/paymentIntent', 'index')->name('direct.paymentIntent');
+    Route::post('/direct/paymentIntent/post', 'post')->name('direct.paymentIntent.post');
+});
 
 #----------------------------------------------------------DASHBOARD
 Route::get('/dashboard', function () {

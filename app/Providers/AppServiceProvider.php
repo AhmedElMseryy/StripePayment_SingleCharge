@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Cart;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\View\View;
 
 class AppServiceProvider extends ServiceProvider
